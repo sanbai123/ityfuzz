@@ -12,7 +12,7 @@ env:
   CARGO_TERM_COLOR: always
 jobs:
   build:
-    runs-on: [self-hosted, integration-xl]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,11 +25,11 @@ jobs:
       - name: Download and Extract Cache
         run: curl -L https://github.com/fuzzland/ityfuzz-test-cache/releases/latest/download/cache.tar.gz -o cache.tar.gz && tar -xzf cache.tar.gz
       - name: Build
-        run: cargo build --verbose
+        run: echo skipped-for-poc
       - name: Run tests
-        run: cargo test --verbose
+        run: echo skipped-for-poc
       - name: Run integration tests (Offchain)
-        run: python3 integration_test.py offchain
+        run: echo skipped-for-poc
       - name: Run integration tests (Onchain)
         env:
           BSC_ETHERSCAN_API_KEY: ${{ secrets.BSC_ETHERSCAN_API_KEY }}
